@@ -19,13 +19,15 @@ set -e
 
 # Restart init.
 do_restart() {
-	# Tell init to re-exec itself.
-	echo -n "sysvinit: restarting..."
-	if init u; then
-		echo " done."
-	else
-		echo " failed."
-	fi
+    if [ /proc/1/exe -ef /usr/lib/sysvinit/init ]; then
+        # Tell init to re-exec itself.
+        echo -n "sysvinit: restarting..."
+        if /usr/lib/sysvinit/init u; then
+            echo " done."
+        else
+            echo " failed."
+        fi
+    fi
 }
 
 umask 022

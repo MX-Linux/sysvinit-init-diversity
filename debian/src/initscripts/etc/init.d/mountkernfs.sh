@@ -73,7 +73,7 @@ mount_filesystems() {
 				;;
 			cgroup2)
 				if grep -wqs 'cgroup2$' /proc/filesystems && [ -e /proc/cgroups ]; then
-					domount "$MNTMOUDE" cgroup2 "" /sys/fs/cgroup cgroup2 -onodev,noexec,nosuid
+					domount "$MNTMODE" cgroup2 "" /sys/fs/cgroup cgroup2 -onodev,noexec,nosuid
 				else
 					echo "Warning: ignoring unavailable cgroup2" >&2
 				fi

@@ -31,3 +31,7 @@
 
 # Mount NFS filesystem asynchronously
 #ASYNCMOUNTNFS=yes
+
+# Additional (optional) kernel filesystems to mount. Options are debugfs
+# and cgroup2.
+#EXTRAKERNELFS=
